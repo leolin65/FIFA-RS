@@ -1,0 +1,17 @@
+python train.py --dataset LEVIR --training_mode full_shot --text_epoch 5 --image_epoch 20 --save_path ckpt/LEVIR_full_RS --model_name ViT-L-14-336 --img_size 518
+python test.py --save_path ckpt/LEVIR_full_RS --dataset WHU3 --model_name ViT-L-14-336 --img_size 518
+python train.py --dataset WHU3 --training_mode full_shot --text_epoch 5 --image_epoch 20 --save_path ckpt/WHU3_full_RS --model_name ViT-L-14-336 --img_size 518
+python test.py --save_path ckpt/WHU3_full_RS --dataset LEVIR --model_name ViT-L-14-336 --img_size 518
+
+
+# Ablation examples
+# 1) No text adapter (image adapter only)
+python train.py --dataset LEVIR-CD --save_path ckpt/ablation_no_text --disable_text_adapter
+python test.py  --dataset WHU3 --save_path ckpt/ablation_no_text --disable_text_adapter
+
+# 2) No image adapter (text adapter only)
+python train.py --dataset LEVIR-CD --save_path ckpt/ablation_no_image --disable_image_adapter
+python test.py  --dataset WHU3 --save_path ckpt/ablation_no_image --disable_image_adapter
+
+# 3) Vanilla CLIP baseline (no text adapter + no image adapter)
+python test.py --dataset WHU3 --save_path ckpt/vanilla --disable_text_adapter --disable_image_adapter
